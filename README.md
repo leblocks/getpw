@@ -34,9 +34,9 @@ wget -qO- https://leblocks.github.io/getpw/sh | sh
 ```
 
 ### Quick Docker Test
-Test in an unprivileged Alpine container (Alpine already includes `wget`, `tar`, and `gzip` out of the box):
+Test in an unprivileged Alpine container and drop directly into `pwsh`:
 ```sh
-docker run --rm -it alpine:3.23 sh -c "wget -qO- https://leblocks.github.io/getpw/sh | sh"
+docker run --rm -it alpine:3.23 sh -c "wget -qO- https://leblocks.github.io/getpw/sh | sh && ~/pwsh/current/pwsh"
 ```
 
 ---

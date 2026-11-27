@@ -213,9 +213,9 @@
           <button class="copy-btn" type="button" aria-label="Copy command">Copy</button>
         </div>
 
-        <p><strong>Quick Docker Test</strong> <span style="color: #8b949e; font-size: 0.9em;">(Alpine already includes <code>wget</code>, <code>tar</code>, and <code>gzip</code>):</span></p>
+        <p><strong>Quick Docker Test</strong> <span style="color: #8b949e; font-size: 0.9em;">(installs and drops directly into <code>pwsh</code>):</span></p>
         <div class="code-block">
-          <pre><code>docker run --rm -it alpine:3.23 sh -c "wget -qO- https://leblocks.github.io/getpw/sh | sh"</code></pre>
+          <pre><code>docker run --rm -it alpine:3.23 sh -c "wget -qO- https://leblocks.github.io/getpw/sh | sh && ~/pwsh/current/pwsh"</code></pre>
           <button class="copy-btn" type="button" aria-label="Copy command">Copy</button>
         </div>
       </div>
