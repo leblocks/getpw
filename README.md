@@ -1,13 +1,10 @@
 # getpw
 
 [![CI](https://github.com/leblocks/getpw/actions/workflows/ci.yml/badge.svg)](https://github.com/leblocks/getpw/actions/workflows/ci.yml)
-[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/leblocks/getpw)
 
 > Zero-sudo, strictly POSIX-compliant `/bin/sh` installer for PowerShell (`pwsh`) on Linux.
 
-Published via GitHub Pages at [https://leblocks.github.io/getpw/sh](https://leblocks.github.io/getpw/sh).
-
----
+Published via GitHub Pages at [https://leblocks.github.io/getpw/sh](https://leblocks.github.io/getpw/sh)
 
 ## Quickstart
 
