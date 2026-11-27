@@ -16,7 +16,7 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Run shellcheck
-        run: shellcheck -s sh sh tests/run_unit.sh tests/run_integration.sh
+        run: shellcheck -s sh docs/sh tests/run_unit.sh tests/run_integration.sh
 
   unit-tests:
     name: Unit Tests (${{ matrix.distro.name }})

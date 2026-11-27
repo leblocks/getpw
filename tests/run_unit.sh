@@ -27,7 +27,7 @@ REPO_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
 # Source the installer in library mode
 export GETPW_SOURCE_ONLY=1
 # shellcheck source=/dev/null
-. "$REPO_ROOT/sh"
+. "$REPO_ROOT/docs/sh"
 
 printf 'Running getpw unit tests...\n'
 

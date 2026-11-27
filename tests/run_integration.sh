@@ -92,11 +92,13 @@ else
   export GETPW_BASE_URL="file://${MOCK_SERVER_DIR}"
 fi
 
+INSTALLER="$REPO_ROOT/docs/sh"
+
 printf 'Running getpw integration tests (HOME=%s, LIBC=%s, ARCH=%s)...\n' "$HOME" "$LIBC" "$ARCH"
 
 # Test 1: Fresh install of version 7.4.6
 test_fresh_install() {
-  out="$("$REPO_ROOT/sh" -q 7.4.6 2>&1)" || {
+  out="$(sh "$INSTALLER" -q 7.4.6 2>&1)" || {
     fail "fresh install of 7.4.6" "installer exited non-zero: $out"
     return
   }
@@ -115,7 +117,7 @@ test_fresh_install() {
 
 # Test 2: Case A - Re-running install for 7.4.6 when already installed and active
 test_case_a_idempotency() {
-  out="$("$REPO_ROOT/sh" 7.4.6 2>&1)"
+  out="$(sh "$INSTALLER" 7.4.6 2>&1)"
   if printf '%s\n' "$out" | grep -q "already installed and active"; then
     pass "Case A: already installed and active detected correctly"
   else
@@ -125,7 +127,7 @@ test_case_a_idempotency() {
 
 # Test 3: Installing a second version (7.4.5) - now 7.4.5 becomes active
 test_install_second_version() {
-  out="$("$REPO_ROOT/sh" -q 7.4.5 2>&1)" || {
+  out="$(sh "$INSTALLER" -q 7.4.5 2>&1)" || {
     fail "install second version 7.4.5" "installer exited non-zero: $out"
     return
   }
@@ -141,7 +143,7 @@ test_install_second_version() {
 # Test 4: Case B - Running installer for 7.4.6 when 7.4.5 is active
 # Should NOT overwrite current, but advise how to relink
 test_case_b_no_overwrite() {
-  out="$("$REPO_ROOT/sh" 7.4.6 2>&1)"
+  out="$(sh "$INSTALLER" 7.4.6 2>&1)"
   link_target="$(readlink "$HOME/pwsh/current")"
   if [ "$link_target" = "$HOME/pwsh/7.4.5" ] && printf '%s\n' "$out" | grep -q "ln -sfn \"$HOME/pwsh/7.4.6\" \"$HOME/pwsh/current\""; then
     pass "Case B: 7.4.6 existing while current points to 7.4.5 preserved current and printed relink cmd"
@@ -152,7 +154,7 @@ test_case_b_no_overwrite() {
 
 # Test 5: Missing release download error handling (HTTP 404 / non-existent)
 test_nonexistent_version() {
-  if "$REPO_ROOT/sh" -q 9.9.9 >/dev/null 2>&1; then
+  if sh "$INSTALLER" -q 9.9.9 >/dev/null 2>&1; then
     fail "nonexistent version 9.9.9" "installer succeeded when download should have failed"
   else
     # Verify no partial directory left behind

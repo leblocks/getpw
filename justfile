@@ -12,7 +12,7 @@ _check-docker:
     @pwsh -NoLogo -NoProfile -Command 'if (-not (Get-Command docker -ErrorAction SilentlyContinue)) { throw "docker executable not found in PATH" }; docker info >$null 2>&1; if ($LASTEXITCODE -ne 0) { throw "Docker daemon is not running or unreachable" }'
 
 lint:
-    @pwsh -NoLogo -NoProfile -Command 'Write-Host "Running shellcheck..."; if (Get-Command shellcheck -ErrorAction SilentlyContinue) { shellcheck -s sh sh tests/run_unit.sh tests/run_integration.sh } else { just _check-docker; docker run --rm -v "${PWD}:/mnt:ro" -w /mnt {{shellcheck_image}} -s sh sh tests/run_unit.sh tests/run_integration.sh }'
+    @pwsh -NoLogo -NoProfile -Command 'Write-Host "Running shellcheck..."; if (Get-Command shellcheck -ErrorAction SilentlyContinue) { shellcheck -s sh docs/sh tests/run_unit.sh tests/run_integration.sh } else { just _check-docker; docker run --rm -v "${PWD}:/mnt:ro" -w /mnt {{shellcheck_image}} -s sh docs/sh tests/run_unit.sh tests/run_integration.sh }'
 
 test-unit: _check-docker
     Write-Host "=== Running unit tests on Alpine (ash) ==="

@@ -26,12 +26,14 @@ jobs:
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
+        with:
+          enablement: true
 
       - name: Prepare staging directory
         run: |
           mkdir -p _site
           cp docs/index.html _site/
-          cp sh _site/
+          cp docs/sh _site/
           touch _site/.nojekyll
 
       - name: Upload Pages artifact
