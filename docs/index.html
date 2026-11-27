@@ -15,6 +15,10 @@
       --border: #30363d;
       --code-bg: #0d1117;
       --tag-bg: #1f242c;
+      --btn-bg: #21262d;
+      --btn-hover: #30363d;
+      --btn-text: #c9d1d9;
+      --success: #3fb950;
     }
     * {
       box-sizing: border-box;
@@ -71,6 +75,11 @@
       font-size: 1.4rem;
       margin-bottom: 0.75rem;
     }
+    h3 {
+      color: var(--text-heading);
+      font-size: 1.05rem;
+      margin: 0.75rem 0 0.35rem 0;
+    }
     .card {
       background: var(--card-bg);
       border: 1px solid var(--border);
@@ -78,16 +87,23 @@
       padding: 1.25rem;
       margin-bottom: 1rem;
     }
+    .code-block {
+      position: relative;
+      margin: 0.5rem 0 1rem 0;
+    }
+    .code-block:last-child {
+      margin-bottom: 0;
+    }
     pre {
       background: var(--code-bg);
       border: 1px solid var(--border);
       border-radius: 6px;
-      padding: 0.85rem 1rem;
+      padding: 0.85rem 4.5rem 0.85rem 1rem;
       overflow-x: auto;
       font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
       font-size: 0.9rem;
+      line-height: 1.5;
       color: #79c0ff;
-      margin: 0.5rem 0;
     }
     code {
       font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
@@ -95,6 +111,40 @@
       padding: 0.15rem 0.35rem;
       border-radius: 4px;
       font-size: 0.88em;
+    }
+    pre code {
+      background: transparent;
+      padding: 0;
+      border-radius: 0;
+      color: inherit;
+    }
+    .copy-btn {
+      position: absolute;
+      top: 0.6rem;
+      right: 0.6rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 26px;
+      background: var(--btn-bg);
+      color: var(--btn-text);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      font-size: 0.75rem;
+      font-weight: 500;
+      padding: 0 0.6rem;
+      line-height: 1;
+      cursor: pointer;
+      user-select: none;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+    .copy-btn:hover {
+      background: var(--btn-hover);
+      color: #fff;
+    }
+    .copy-btn.copied {
+      color: var(--success);
+      border-color: var(--success);
     }
     ul {
       padding-left: 1.25rem;
@@ -126,49 +176,105 @@
       <p class="subtitle">Zero-sudo, strictly POSIX-compliant <code>/bin/sh</code> installer for PowerShell on Linux.</p>
       <div class="badges">
         <a class="badge" href="https://github.com/leblocks/getpw">GitHub Repository</a>
-        <a class="badge" href="https://github.com/leblocks/getpw/actions">CI Status</a>
-        <a class="badge" href="https://codespaces.new/leblocks/getpw">Codespaces</a>
       </div>
     </header>
+
+    <section>
+      <h2>Overview</h2>
+      <div class="card">
+        <h3>What is this?</h3>
+        <p>A simple, zero-sudo PowerShell installer for Linux systems powered by a single POSIX-compliant <code>/bin/sh</code> script.</p>
+
+        <h3 style="margin-top: 1rem;">Why?</h3>
+        <p>As an avid PowerShell user on both Linux and Windows machines, I wanted to provide Linux users with a frictionless, simple way to try and install PowerShell on their systems without requiring root privileges or package manager overhead.</p>
+
+        <p style="margin-top: 0.75rem;">All binaries are downloaded directly from official <a href="https://github.com/PowerShell/PowerShell/releases">PowerShell GitHub Releases</a>.</p>
+      </div>
+    </section>
 
     <section>
       <h2>Quickstart</h2>
       <div class="card">
         <p><strong>Install latest release:</strong></p>
-        <pre><code>curl -fsSL https://leblocks.github.io/getpw/sh | sh</code></pre>
+        <div class="code-block">
+          <pre><code>curl -fsSL https://leblocks.github.io/getpw/sh | sh</code></pre>
+          <button class="copy-btn" type="button" aria-label="Copy command">Copy</button>
+        </div>
 
-        <p style="margin-top: 1rem;"><strong>Install a specific version:</strong></p>
-        <pre><code>curl -fsSL https://leblocks.github.io/getpw/sh | sh -s -- 7.4.6</code></pre>
+        <p><strong>Install a specific version:</strong></p>
+        <div class="code-block">
+          <pre><code>curl -fsSL https://leblocks.github.io/getpw/sh | sh -s -- 7.4.6</code></pre>
+          <button class="copy-btn" type="button" aria-label="Copy command">Copy</button>
+        </div>
 
-        <p style="margin-top: 1rem;"><strong>Using wget:</strong></p>
-        <pre><code>wget -qO- https://leblocks.github.io/getpw/sh | sh</code></pre>
+        <p><strong>Alternative with wget:</strong></p>
+        <div class="code-block">
+          <pre><code>wget -qO- https://leblocks.github.io/getpw/sh | sh</code></pre>
+          <button class="copy-btn" type="button" aria-label="Copy command">Copy</button>
+        </div>
+
+        <p><strong>Quick Docker Test</strong> <span style="color: #8b949e; font-size: 0.9em;">(Alpine already includes <code>wget</code>, <code>tar</code>, and <code>gzip</code>):</span></p>
+        <div class="code-block">
+          <pre><code>docker run --rm -it alpine:3.23 sh -c "wget -qO- https://leblocks.github.io/getpw/sh | sh"</code></pre>
+          <button class="copy-btn" type="button" aria-label="Copy command">Copy</button>
+        </div>
       </div>
     </section>
 
     <section>
-      <h2>Key Features</h2>
+      <h2>Features</h2>
       <div class="card">
         <ul>
-          <li><strong>Zero Sudo:</strong> Installs cleanly into <code>~/pwsh/&lt;version&gt;</code> without requiring root or elevated privileges.</li>
-          <li><strong>Symlink Management:</strong> Maintains <code>~/pwsh/current</code> pointing to the active release.</li>
-          <li><strong>Strictly POSIX:</strong> Written in pure <code>/bin/sh</code> with zero bashisms, verified with ShellCheck.</li>
-          <li><strong>Architecture &amp; Libc Aware:</strong> Detects <code>x64</code> and <code>arm64</code>, as well as <code>glibc</code> and <code>musl</code> (e.g. Alpine Linux).</li>
-          <li><strong>Idempotent &amp; Safe:</strong> Avoids re-downloading existing installations and preserves active version pointers.</li>
+          <li><strong>Zero-Sudo Execution:</strong> Installs entirely inside <code>${HOME}/pwsh/&lt;version&gt;</code> without needing root or modifying system-level directories.</li>
+          <li><strong>Active Symlink:</strong> Automatically configures <code>${HOME}/pwsh/current</code> pointing to the active installation.</li>
+          <li><strong>Strict POSIX <code>/bin/sh</code>:</strong> Zero bashisms. Verified with <code>shellcheck -s sh</code> and tested across <code>ash</code> (Alpine), <code>dash</code> (Debian), and <code>bash</code> (Ubuntu).</li>
+          <li><strong>Architecture &amp; Libc Detection:</strong> Automatically selects the correct official release asset for:
+            <ul>
+              <li><code>glibc</code> + <code>x64</code></li>
+              <li><code>glibc</code> + <code>arm64</code></li>
+              <li><code>musl</code> + <code>x64</code></li>
+              <li><code>musl</code> + <code>arm64</code></li>
+            </ul>
+          </li>
+          <li><strong>Idempotency &amp; Safety:</strong>
+            <ul>
+              <li>Skips re-downloading and exits cleanly if already installed and active.</li>
+              <li>Preserves current link and displays manual switch command if another version is active.</li>
+              <li>Atomic moves and cleanup traps prevent broken directories on failures.</li>
+            </ul>
+          </li>
         </ul>
       </div>
     </section>
 
     <section>
-      <h2>Why This Exists</h2>
+      <h2>Post-Install Usage</h2>
       <div class="card">
-        <p>PowerShell (<code>pwsh</code>) provides structured object pipelines, rich cross-platform scripting, and shell consistency. <code>getpw</code> makes bootstrapping PowerShell fast and effortless in unprivileged user spaces, lightweight containers, and ephemeral development environments.</p>
+        <p><strong>Running PowerShell directly:</strong></p>
+        <div class="code-block">
+          <pre><code>~/pwsh/current/pwsh</code></pre>
+          <button class="copy-btn" type="button" aria-label="Copy command">Copy</button>
+        </div>
+
+        <p><strong>Adding to PATH</strong> (<code>~/.bashrc</code>, <code>~/.zshrc</code>, or <code>~/.profile</code>):</p>
+        <div class="code-block">
+          <pre><code>export PATH="$HOME/pwsh/current:$PATH"</code></pre>
+          <button class="copy-btn" type="button" aria-label="Copy command">Copy</button>
+        </div>
+
+        <p><strong>Set as Default Login Shell</strong> <span style="color: #8b949e; font-size: 0.9em;">(Optional, requires sudo):</span></p>
+        <div class="code-block">
+          <pre><code>sudo sh -c 'grep -qxF "$HOME/pwsh/current/pwsh" /etc/shells || echo "$HOME/pwsh/current/pwsh" >> /etc/shells'
+chsh -s "$HOME/pwsh/current/pwsh"</code></pre>
+          <button class="copy-btn" type="button" aria-label="Copy command">Copy</button>
+        </div>
       </div>
     </section>
 
     <section>
       <h2>Disclosures</h2>
       <div class="card">
-        <p><strong>AI Assistance:</strong> AI tooling was used in the design, authoring, and test matrix configuration of this project.</p>
+        <p><strong>AI Disclosure:</strong> AI assistance was utilized in designing, authoring, and verifying this project.</p>
       </div>
     </section>
 
@@ -176,5 +282,25 @@
       <p>&copy; leblocks &mdash; Project hosted on <a href="https://github.com/leblocks/getpw">GitHub</a>.</p>
     </footer>
   </div>
+
+  <script>
+    document.querySelectorAll('.copy-btn').forEach(button => {
+      button.addEventListener('click', async () => {
+        const code = button.closest('.code-block').querySelector('code').textContent.trim();
+        try {
+          await navigator.clipboard.writeText(code);
+          const originalText = button.textContent;
+          button.textContent = 'Copied!';
+          button.classList.add('copied');
+          setTimeout(() => {
+            button.textContent = originalText;
+            button.classList.remove('copied');
+          }, 2000);
+        } catch (err) {
+          console.error('Failed to copy: ', err);
+        }
+      });
+    });
+  </script>
 </body>
 </html>
