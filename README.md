@@ -33,10 +33,22 @@ curl -fsSL https://leblocks.github.io/getpw/sh | sh -s -- 7.4.6
 wget -qO- https://leblocks.github.io/getpw/sh | sh
 ```
 
-### Quick Docker Test
-Test in an unprivileged Alpine container and drop directly into `pwsh`:
+### Quick Docker Tests
+Test in ephemeral containers and drop directly into an interactive `pwsh` shell:
+
+**Alpine Linux:**
 ```sh
-docker run --rm -it alpine:3.23 sh -c "wget -qO- https://leblocks.github.io/getpw/sh | sh && ~/pwsh/current/pwsh"
+docker run --rm -it alpine:3.23 sh -c "apk add --no-cache icu-libs libstdc++ && wget -qO- https://leblocks.github.io/getpw/sh | sh && ~/pwsh/current/pwsh"
+```
+
+**Debian:**
+```sh
+docker run --rm -it debian:bookworm-slim sh -c "apt-get update -qq && apt-get install -y -qq curl ca-certificates libicu72 && curl -fsSL https://leblocks.github.io/getpw/sh | sh && ~/pwsh/current/pwsh"
+```
+
+**Ubuntu:**
+```sh
+docker run --rm -it ubuntu:24.04 sh -c "apt-get update -qq && apt-get install -y -qq curl ca-certificates libicu74 && curl -fsSL https://leblocks.github.io/getpw/sh | sh && ~/pwsh/current/pwsh"
 ```
 
 ---
