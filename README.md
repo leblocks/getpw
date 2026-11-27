@@ -6,6 +6,16 @@
 
 Published via GitHub Pages at [https://leblocks.github.io/getpw/sh](https://leblocks.github.io/getpw/sh)
 
+## Overview
+
+### What is this?
+A simple, zero-sudo PowerShell installer for Linux systems powered by a single POSIX-compliant `/bin/sh` script.
+
+### Why?
+As an avid PowerShell user on both Linux and Windows machines, I wanted to provide Linux users with a frictionless, simple way to try and install PowerShell on their systems without requiring root privileges or package manager overhead.
+
+All binaries are downloaded directly from official [PowerShell GitHub Releases](https://github.com/PowerShell/PowerShell/releases).
+
 ## Quickstart
 
 ### Install latest release
@@ -24,9 +34,9 @@ wget -qO- https://leblocks.github.io/getpw/sh | sh
 ```
 
 ### Quick Docker Test
-Test in an unprivileged Alpine container:
+Test in an unprivileged Alpine container (Alpine already includes `wget`, `tar`, and `gzip` out of the box):
 ```sh
-docker run --rm -it alpine:3.23 sh -c "apk add curl tar gzip && curl -fsSL https://leblocks.github.io/getpw/sh | sh"
+docker run --rm -it alpine:3.23 sh -c "wget -qO- https://leblocks.github.io/getpw/sh | sh"
 ```
 
 ---
@@ -88,11 +98,6 @@ just test-integration
 just check
 ```
 
----
-
-## Why This Exists
-
-PowerShell (`pwsh`) provides structured object pipelines and shell scripting capabilities across platforms. In many locked-down corporate Linux environments, cloud VMs, and containers, developer accounts lack `sudo` access or package manager repositories are restricted. `getpw` provides a lightweight, zero-privilege mechanism to bootstrap a working `pwsh` runtime in seconds.
 
 ---
 
