@@ -284,11 +284,39 @@ chsh -s "$HOME/pwsh/current/pwsh"</code></pre>
   </div>
 
   <script>
+    async function copyText(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        try {
+          await navigator.clipboard.writeText(text);
+          return true;
+        } catch (_) {}
+      }
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.left = '-9999px';
+      textarea.style.top = '-9999px';
+      document.body.appendChild(textarea);
+      textarea.focus();
+      textarea.select();
+      try {
+        const success = document.execCommand('copy');
+        document.body.removeChild(textarea);
+        return success;
+      } catch (err) {
+        document.body.removeChild(textarea);
+        return false;
+      }
+    }
+
     document.querySelectorAll('.copy-btn').forEach(button => {
       button.addEventListener('click', async () => {
-        const code = button.closest('.code-block').querySelector('code').textContent.trim();
-        try {
-          await navigator.clipboard.writeText(code);
+        const codeEl = button.closest('.code-block').querySelector('code');
+        const code = codeEl ? codeEl.innerText.trim() : '';
+        if (!code) return;
+
+        const ok = await copyText(code);
+        if (ok) {
           const originalText = button.textContent;
           button.textContent = 'Copied!';
           button.classList.add('copied');
@@ -296,8 +324,6 @@ chsh -s "$HOME/pwsh/current/pwsh"</code></pre>
             button.textContent = originalText;
             button.classList.remove('copied');
           }, 2000);
-        } catch (err) {
-          console.error('Failed to copy: ', err);
         }
       });
     });
