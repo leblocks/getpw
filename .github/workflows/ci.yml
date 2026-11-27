@@ -1,0 +1,81 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  shellcheck:
+    name: ShellCheck
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Run shellcheck
+        run: shellcheck -s sh sh tests/run_unit.sh tests/run_integration.sh
+
+  unit-tests:
+    name: Unit Tests (${{ matrix.distro.name }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        distro:
+          - name: Alpine Linux (musl + ash)
+            image: alpine:3.23
+            setup: apk add --no-cache curl tar gzip
+            shell: sh
+          - name: Debian Slim (glibc + dash)
+            image: debian:bookworm-slim
+            setup: apt-get update -qq && apt-get install -y -qq curl tar gzip
+            shell: dash
+          - name: Ubuntu (glibc + bash)
+            image: ubuntu:24.04
+            setup: apt-get update -qq && apt-get install -y -qq curl tar gzip
+            shell: bash
+    container:
+      image: ${{ matrix.distro.image }}
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Install dependencies
+        run: ${{ matrix.distro.setup }}
+
+      - name: Run unit test suite
+        run: ${{ matrix.distro.shell }} tests/run_unit.sh
+
+  integration-tests:
+    name: Integration Tests (${{ matrix.distro.name }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        distro:
+          - name: Alpine Linux (musl + ash)
+            image: alpine:3.23
+            setup: apk add --no-cache curl tar gzip python3
+            shell: sh
+          - name: Debian Slim (glibc + dash)
+            image: debian:bookworm-slim
+            setup: apt-get update -qq && apt-get install -y -qq curl tar gzip python3
+            shell: dash
+          - name: Ubuntu (glibc + bash)
+            image: ubuntu:24.04
+            setup: apt-get update -qq && apt-get install -y -qq curl tar gzip python3
+            shell: bash
+    container:
+      image: ${{ matrix.distro.image }}
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Install dependencies
+        run: ${{ matrix.distro.setup }}
+
+      - name: Run integration test suite
+        run: ${{ matrix.distro.shell }} tests/run_integration.sh

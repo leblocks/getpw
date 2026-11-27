@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>getpw &mdash; Zero-Sudo PowerShell Installer for Linux</title>
+  <meta name="description" content="Zero-sudo, strictly POSIX-compliant /bin/sh installer for PowerShell (pwsh) on Linux.">
+  <style>
+    :root {
+      --bg: #0d1117;
+      --card-bg: #161b22;
+      --text: #c9d1d9;
+      --text-heading: #f0f6fc;
+      --accent: #58a6ff;
+      --border: #30363d;
+      --code-bg: #0d1117;
+      --tag-bg: #1f242c;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 2rem 1rem;
+    }
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    header {
+      margin-bottom: 2.5rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 1.5rem;
+    }
+    h1 {
+      color: var(--text-heading);
+      font-size: 2.25rem;
+      margin-bottom: 0.5rem;
+    }
+    .subtitle {
+      font-size: 1.15rem;
+      color: #8b949e;
+    }
+    .badges {
+      margin-top: 1rem;
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      background: var(--tag-bg);
+      border: 1px solid var(--border);
+      color: var(--accent);
+      padding: 0.2rem 0.6rem;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      text-decoration: none;
+    }
+    section {
+      margin-bottom: 2rem;
+    }
+    h2 {
+      color: var(--text-heading);
+      font-size: 1.4rem;
+      margin-bottom: 0.75rem;
+    }
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.25rem;
+      margin-bottom: 1rem;
+    }
+    pre {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.85rem 1rem;
+      overflow-x: auto;
+      font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+      font-size: 0.9rem;
+      color: #79c0ff;
+      margin: 0.5rem 0;
+    }
+    code {
+      font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+      background: rgba(110, 118, 129, 0.2);
+      padding: 0.15rem 0.35rem;
+      border-radius: 4px;
+      font-size: 0.88em;
+    }
+    ul {
+      padding-left: 1.25rem;
+      margin: 0.5rem 0;
+    }
+    li {
+      margin-bottom: 0.35rem;
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      padding-top: 1.5rem;
+      margin-top: 3rem;
+      color: #8b949e;
+      font-size: 0.85rem;
+    }
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>getpw</h1>
+      <p class="subtitle">Zero-sudo, strictly POSIX-compliant <code>/bin/sh</code> installer for PowerShell on Linux.</p>
+      <div class="badges">
+        <a class="badge" href="https://github.com/leblocks/getpw">GitHub Repository</a>
+        <a class="badge" href="https://github.com/leblocks/getpw/actions">CI Status</a>
+        <a class="badge" href="https://codespaces.new/leblocks/getpw">Codespaces</a>
+      </div>
+    </header>
+
+    <section>
+      <h2>Quickstart</h2>
+      <div class="card">
+        <p><strong>Install latest release:</strong></p>
+        <pre><code>curl -fsSL https://leblocks.github.io/getpw/sh | sh</code></pre>
+
+        <p style="margin-top: 1rem;"><strong>Install a specific version:</strong></p>
+        <pre><code>curl -fsSL https://leblocks.github.io/getpw/sh | sh -s -- 7.4.6</code></pre>
+
+        <p style="margin-top: 1rem;"><strong>Using wget:</strong></p>
+        <pre><code>wget -qO- https://leblocks.github.io/getpw/sh | sh</code></pre>
+      </div>
+    </section>
+
+    <section>
+      <h2>Key Features</h2>
+      <div class="card">
+        <ul>
+          <li><strong>Zero Sudo:</strong> Installs cleanly into <code>~/pwsh/&lt;version&gt;</code> without requiring root or elevated privileges.</li>
+          <li><strong>Symlink Management:</strong> Maintains <code>~/pwsh/current</code> pointing to the active release.</li>
+          <li><strong>Strictly POSIX:</strong> Written in pure <code>/bin/sh</code> with zero bashisms, verified with ShellCheck.</li>
+          <li><strong>Architecture &amp; Libc Aware:</strong> Detects <code>x64</code> and <code>arm64</code>, as well as <code>glibc</code> and <code>musl</code> (e.g. Alpine Linux).</li>
+          <li><strong>Idempotent &amp; Safe:</strong> Avoids re-downloading existing installations and preserves active version pointers.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Why This Exists</h2>
+      <div class="card">
+        <p>PowerShell (<code>pwsh</code>) provides structured object pipelines, rich cross-platform scripting, and shell consistency. <code>getpw</code> makes bootstrapping PowerShell fast and effortless in unprivileged user spaces, lightweight containers, and ephemeral development environments.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Disclosures</h2>
+      <div class="card">
+        <p><strong>AI Assistance:</strong> AI tooling was used in the design, authoring, and test matrix configuration of this project.</p>
+      </div>
+    </section>
+
+    <footer>
+      <p>&copy; leblocks &mdash; Project hosted on <a href="https://github.com/leblocks/getpw">GitHub</a>.</p>
+    </footer>
+  </div>
+</body>
+</html>
