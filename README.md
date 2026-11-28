@@ -33,6 +33,9 @@ curl -fsSL https://getshell.pw/sh | sh -s -- 7.4.6
 wget -qO- https://getshell.pw/sh | sh
 ```
 
+> [!TIP]
+> **Always verify before executing:** Review the installation logic first by inspecting the [POSIX shell script source on GitHub](https://github.com/leblocks/getpw/blob/main/docs/sh).
+
 ### Quick Docker Tests
 Test in ephemeral containers and drop directly into an interactive `pwsh` shell:
 
