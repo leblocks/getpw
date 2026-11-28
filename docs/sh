@@ -3,7 +3,7 @@ set -eu
 
 # getpw: zero-sudo installer for PowerShell (pwsh) on Linux
 # Repository: https://github.com/leblocks/getpw
-# URL: https://leblocks.github.io/getpw/sh
+# URL: https://getshell.pw/sh (or https://leblocks.github.io/getpw/sh)
 
 VERSION=""
 QUIET=0
@@ -29,8 +29,8 @@ Flags:
   -q, --quiet    Suppress banner and informational output
 
 Examples:
-  curl -fsSL https://leblocks.github.io/getpw/sh | sh
-  curl -fsSL https://leblocks.github.io/getpw/sh | sh -s -- 7.4.6
+  curl -fsSL https://getshell.pw/sh | sh
+  curl -fsSL https://getshell.pw/sh | sh -s -- 7.4.6
   ./sh -q 7.4.6
 EOF
 }

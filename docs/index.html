@@ -3,133 +3,262 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>getpw &mdash; Zero-Sudo PowerShell Installer for Linux</title>
+  <title>PowerShell for Linux, Without Sudo &mdash; getpw</title>
   <meta name="description" content="Zero-sudo, strictly POSIX-compliant /bin/sh installer for PowerShell (pwsh) on Linux.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #0d1117;
-      --card-bg: #161b22;
-      --text: #c9d1d9;
-      --text-heading: #f0f6fc;
-      --accent: #58a6ff;
-      --border: #30363d;
+      --bg-color: #fcfcfc;
+      --bg-card: #ffffff;
+      --bg-card-hover: #f8fafc;
+      --border-color: #e2e8f0;
+      --border-color-hover: #cbd5e1;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --text-subtle: #94a3b8;
+      --primary-color: #2563eb;
+      --primary-hover: #1d4ed8;
+      --badge-bg: #eff6ff;
+      --badge-text: #1d4ed8;
+      --badge-border: #bfdbfe;
+      --tag-bg: #f1f5f9;
+      --tag-text: #475569;
       --code-bg: #0d1117;
-      --tag-bg: #1f242c;
-      --btn-bg: #21262d;
-      --btn-hover: #30363d;
-      --btn-text: #c9d1d9;
-      --success: #3fb950;
+      --code-text: #79c0ff;
+      --btn-bg: #1e293b;
+      --btn-hover: #334155;
+      --btn-text: #e2e8f0;
+      --success: #10b981;
+      --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+      --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.08), 0 2px 4px -2px rgb(0 0 0 / 0.06);
     }
+
+    [data-theme="dark"] {
+      --bg-color: #0b0f19;
+      --bg-card: #111827;
+      --bg-card-hover: #1f2937;
+      --border-color: #1f2937;
+      --border-color-hover: #374151;
+      --text-main: #f9fafb;
+      --text-muted: #9ca3af;
+      --text-subtle: #6b7280;
+      --primary-color: #60a5fa;
+      --primary-hover: #93c5fd;
+      --badge-bg: #1e293b;
+      --badge-text: #93c5fd;
+      --badge-border: #2563eb;
+      --tag-bg: #1e293b;
+      --tag-text: #cbd5e1;
+      --code-bg: #090d16;
+      --code-text: #79c0ff;
+      --btn-bg: #1f2937;
+      --btn-hover: #374151;
+      --btn-text: #c9d1d9;
+      --success: #34d399;
+      --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.3);
+      --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.4), 0 2px 4px -2px rgb(0 0 0 / 0.3);
+    }
+
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
     }
+
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background-color: var(--bg);
-      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-main);
       line-height: 1.6;
-      padding: 2rem 1rem;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.2s ease, color 0.2s ease;
     }
-    .container {
-      max-width: 800px;
+
+    .site-container {
+      max-width: 860px;
       margin: 0 auto;
+      padding: 2.5rem 1.5rem;
     }
-    header {
+
+    /* Header */
+    .site-header {
       margin-bottom: 2.5rem;
-      border-bottom: 1px solid var(--border);
       padding-bottom: 1.5rem;
+      border-bottom: 1px solid var(--border-color);
     }
-    h1 {
-      color: var(--text-heading);
-      font-size: 2.25rem;
-      margin-bottom: 0.5rem;
-    }
-    .subtitle {
-      font-size: 1.15rem;
-      color: #8b949e;
-    }
-    .badges {
-      margin-top: 1rem;
+
+    .header-content {
       display: flex;
-      gap: 0.5rem;
-      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
     }
-    .badge {
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .site-title {
+      font-size: 1.75rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-main);
+      text-decoration: none;
+      line-height: 1.25;
+    }
+
+    .site-tagline {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      margin-top: 0.4rem;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-shrink: 0;
+    }
+
+    .theme-toggle-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      padding: 0.5rem;
+      border-radius: 8px;
+      cursor: pointer;
       display: inline-flex;
       align-items: center;
-      background: var(--tag-bg);
-      border: 1px solid var(--border);
-      color: var(--accent);
-      padding: 0.2rem 0.6rem;
-      border-radius: 6px;
+      justify-content: center;
+      transition: all 0.2s ease;
+    }
+
+    .theme-toggle-btn:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--border-color-hover);
+    }
+
+    [data-theme="dark"] .sun-icon {
+      display: block;
+    }
+    [data-theme="dark"] .moon-icon {
+      display: none;
+    }
+    [data-theme="light"] .sun-icon {
+      display: none;
+    }
+    [data-theme="light"] .moon-icon {
+      display: block;
+    }
+
+    .badges {
+      margin-top: 1.2rem;
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .social-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
       font-size: 0.85rem;
+      font-weight: 500;
+      padding: 0.35rem 0.8rem;
+      border-radius: 9999px;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
       text-decoration: none;
+      transition: all 0.2s ease;
     }
+
+    .social-pill:hover {
+      border-color: var(--primary-color);
+      color: var(--primary-color);
+      background-color: var(--bg-card-hover);
+    }
+
     section {
-      margin-bottom: 2rem;
+      margin-bottom: 2.25rem;
     }
-    h2 {
-      color: var(--text-heading);
-      font-size: 1.4rem;
-      margin-bottom: 0.75rem;
+
+    .section-title {
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      margin: 2rem 0 0.85rem 0;
+      color: var(--text-main);
     }
+
     h3 {
-      color: var(--text-heading);
+      color: var(--text-main);
       font-size: 1.05rem;
       margin: 0.75rem 0 0.35rem 0;
+      font-weight: 600;
     }
+
     .card {
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 1.25rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 1.35rem;
       margin-bottom: 1rem;
+      box-shadow: var(--shadow-sm);
     }
+
     .code-block {
       position: relative;
       margin: 0.5rem 0 1rem 0;
     }
+
     .code-block:last-child {
       margin-bottom: 0;
     }
+
     pre {
       background: var(--code-bg);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 0.85rem 4.5rem 0.85rem 1rem;
+      border: 1px solid #1f2937;
+      border-radius: 8px;
+      padding: 0.85rem 4.75rem 0.85rem 1rem;
       overflow-x: auto;
-      font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
-      font-size: 0.9rem;
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.875rem;
       line-height: 1.5;
-      color: #79c0ff;
+      color: var(--code-text);
     }
+
     code {
-      font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
-      background: rgba(110, 118, 129, 0.2);
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      background: var(--tag-bg);
+      color: var(--text-main);
       padding: 0.15rem 0.35rem;
       border-radius: 4px;
       font-size: 0.88em;
     }
+
     pre code {
       background: transparent;
       padding: 0;
       border-radius: 0;
       color: inherit;
     }
+
     .copy-btn {
       position: absolute;
-      top: 0.6rem;
-      right: 0.6rem;
+      top: 0.55rem;
+      right: 0.55rem;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       height: 26px;
       background: var(--btn-bg);
       color: var(--btn-text);
-      border: 1px solid var(--border);
-      border-radius: 4px;
+      border: 1px solid #374151;
+      border-radius: 6px;
       font-size: 0.75rem;
       font-weight: 500;
       padding: 0 0.6rem;
@@ -138,166 +267,280 @@
       user-select: none;
       transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
     }
+
     .copy-btn:hover {
       background: var(--btn-hover);
-      color: #fff;
+      color: #ffffff;
     }
+
     .copy-btn.copied {
       color: var(--success);
       border-color: var(--success);
     }
+
     ul {
       padding-left: 1.25rem;
       margin: 0.5rem 0;
     }
+
     li {
-      margin-bottom: 0.35rem;
+      margin-bottom: 0.4rem;
+      color: var(--text-main);
     }
-    footer {
-      border-top: 1px solid var(--border);
+
+    .note-box {
+      background: var(--tag-bg);
+      border-left: 4px solid var(--primary-color);
+      border-radius: 0 8px 8px 0;
+      padding: 0.85rem 1rem;
+      margin-bottom: 1rem;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .note-box strong {
+      color: var(--text-main);
+    }
+
+    /* Footer */
+    .site-footer {
+      margin-top: 3.5rem;
       padding-top: 1.5rem;
-      margin-top: 3rem;
-      color: #8b949e;
+      border-top: 1px solid var(--border-color);
+      text-align: center;
       font-size: 0.85rem;
+      color: var(--text-subtle);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
     }
+
     a {
-      color: var(--accent);
+      color: var(--primary-color);
       text-decoration: none;
     }
+
     a:hover {
+      color: var(--primary-hover);
       text-decoration: underline;
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <h1>PowerShell for Linux, Without Sudo</h1>
-      <p class="subtitle"><code>getpw</code>: A lightweight, strictly POSIX <code>/bin/sh</code> installer for PowerShell.</p>
+  <div class="site-container">
+    <header class="site-header">
+      <div class="header-content">
+        <div class="brand">
+          <h1 class="site-title">PowerShell for Linux, Without Sudo</h1>
+          <span class="site-tagline"><code>getpw</code>: A lightweight, strictly POSIX <code>/bin/sh</code> installer for PowerShell.</span>
+        </div>
+        <div class="header-actions">
+          <button id="theme-toggle" class="theme-toggle-btn" aria-label="Toggle dark/light mode" title="Toggle theme">
+            <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="5"></circle>
+              <line x1="12" y1="1" x2="12" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="23"></line>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+              <line x1="1" y1="12" x2="3" y2="12"></line>
+              <line x1="21" y1="12" x2="23" y2="12"></line>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+            <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
       <div class="badges">
-        <a class="badge" href="https://github.com/leblocks/getpw">GitHub Repository</a>
+        <a class="social-pill" href="https://github.com/leblocks/getpw" target="_blank" rel="noopener">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+          GitHub Repository
+        </a>
+        <a class="social-pill" href="https://leblocks.github.io/" target="_blank" rel="noopener">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+          About Me
+        </a>
       </div>
     </header>
 
-    <section>
-      <h2>Overview</h2>
-      <div class="card">
-        <h3>What is this?</h3>
-        <p>A simple, zero-sudo PowerShell installer for Linux systems powered by a single POSIX-compliant <code>/bin/sh</code> script.</p>
+    <main>
+      <section>
+        <h2 class="section-title">Overview</h2>
+        <div class="card">
+          <h3>What is this?</h3>
+          <p>A simple, zero-sudo PowerShell installer for Linux systems powered by a single POSIX-compliant <code>/bin/sh</code> script.</p>
 
-        <h3 style="margin-top: 1rem;">Why?</h3>
-        <p>As an avid PowerShell user on both Linux and Windows machines, I wanted to provide Linux users with a frictionless, simple way to try and install PowerShell on their systems without requiring root privileges or package manager overhead.</p>
+          <h3 style="margin-top: 1rem;">Why?</h3>
+          <p>As an avid PowerShell user on both Linux and Windows machines, I wanted to provide Linux users with a frictionless, simple way to try and install PowerShell on their systems without requiring root privileges or package manager overhead.</p>
 
-        <p style="margin-top: 0.75rem;">All binaries are downloaded directly from official <a href="https://github.com/PowerShell/PowerShell/releases">PowerShell GitHub Releases</a>.</p>
-      </div>
-    </section>
-
-    <section>
-      <h2>Quickstart</h2>
-      <div class="card">
-        <p><strong>Install latest release:</strong></p>
-        <div class="code-block">
-          <pre><code>curl -fsSL https://leblocks.github.io/getpw/sh | sh</code></pre>
-          <button class="copy-btn" type="button" aria-label="Copy command">Copy</button>
+          <p style="margin-top: 0.75rem;">All binaries are downloaded directly from official <a href="https://github.com/PowerShell/PowerShell/releases" target="_blank" rel="noopener">PowerShell GitHub Releases</a>.</p>
         </div>
+      </section>
 
-        <p><strong>Install a specific version:</strong></p>
-        <div class="code-block">
-          <pre><code>curl -fsSL https://leblocks.github.io/getpw/sh | sh -s -- 7.4.6</code></pre>
-          <button class="copy-btn" type="button" aria-label="Copy command">Copy</button>
+      <section>
+        <h2 class="section-title">Quickstart</h2>
+        <div class="card">
+          <p><strong>Install latest release:</strong></p>
+          <div class="code-block">
+            <pre><code>curl -fsSL https://getshell.pw/sh | sh</code></pre>
+            <button class="copy-btn" type="button" aria-label="Copy command">Copy</button>
+          </div>
+
+          <p><strong>Install a specific version:</strong></p>
+          <div class="code-block">
+            <pre><code>curl -fsSL https://getshell.pw/sh | sh -s -- 7.4.6</code></pre>
+            <button class="copy-btn" type="button" aria-label="Copy command">Copy</button>
+          </div>
+
+          <p><strong>Alternative with wget:</strong></p>
+          <div class="code-block">
+            <pre><code>wget -qO- https://getshell.pw/sh | sh</code></pre>
+            <button class="copy-btn" type="button" aria-label="Copy command">Copy</button>
+          </div>
+
+          <p style="margin-top: 1.5rem;"><strong>Quick Docker Tests</strong> <span style="color: var(--text-muted); font-size: 0.9em;">(installs and drops directly into <code>pwsh</code>):</span></p>
+
+          <div class="note-box" style="margin-top: 0.5rem;">
+            <strong>Why are extra packages needed in Docker?</strong><br>
+            PowerShell runs on .NET Core. Minimal container images strip runtime libraries to save size:
+            <code>icu-libs</code> / <code>libicu</code> is required for Unicode globalization support, and <code>libstdc++</code> is needed for C++ runtime components.
+          </div>
+
+          <p style="margin-top: 0.75rem; font-size: 0.9em; color: var(--text-muted);">Alpine Linux:</p>
+          <div class="code-block">
+            <pre><code>docker run --rm -it alpine:3.23 sh -c `
+  "apk add --no-cache icu-libs libstdc++ && `
+   wget -qO- https://getshell.pw/sh | sh && `
+   ~/pwsh/current/pwsh"</code></pre>
+            <button class="copy-btn" type="button" aria-label="Copy command">Copy</button>
+          </div>
+
+          <p style="margin-top: 0.75rem; font-size: 0.9em; color: var(--text-muted);">Debian (Bookworm):</p>
+          <div class="code-block">
+            <pre><code>docker run --rm -it debian:bookworm-slim sh -c `
+  "apt-get update -qq && `
+   apt-get install -y -qq curl ca-certificates libicu72 && `
+   curl -fsSL https://getshell.pw/sh | sh && `
+   ~/pwsh/current/pwsh"</code></pre>
+            <button class="copy-btn" type="button" aria-label="Copy command">Copy</button>
+          </div>
+
+          <p style="margin-top: 0.75rem; font-size: 0.9em; color: var(--text-muted);">Ubuntu (24.04):</p>
+          <div class="code-block">
+            <pre><code>docker run --rm -it ubuntu:24.04 sh -c `
+  "apt-get update -qq && `
+   apt-get install -y -qq curl ca-certificates libicu74 && `
+   curl -fsSL https://getshell.pw/sh | sh && `
+   ~/pwsh/current/pwsh"</code></pre>
+            <button class="copy-btn" type="button" aria-label="Copy command">Copy</button>
+          </div>
         </div>
+      </section>
 
-        <p><strong>Alternative with wget:</strong></p>
-        <div class="code-block">
-          <pre><code>wget -qO- https://leblocks.github.io/getpw/sh | sh</code></pre>
-          <button class="copy-btn" type="button" aria-label="Copy command">Copy</button>
+      <section>
+        <h2 class="section-title">Features</h2>
+        <div class="card">
+          <ul>
+            <li><strong>Zero-Sudo Execution:</strong> Installs entirely inside <code>${HOME}/pwsh/&lt;version&gt;</code> without needing root or modifying system-level directories.</li>
+            <li><strong>Active Symlink:</strong> Automatically configures <code>${HOME}/pwsh/current</code> pointing to the active installation.</li>
+            <li><strong>Strict POSIX <code>/bin/sh</code>:</strong> Zero bashisms. Verified with <code>shellcheck -s sh</code> and tested across <code>ash</code> (Alpine), <code>dash</code> (Debian), and <code>bash</code> (Ubuntu).</li>
+            <li><strong>Architecture &amp; Libc Detection:</strong> Automatically selects the correct official release asset for:
+              <ul>
+                <li><code>glibc</code> + <code>x64</code></li>
+                <li><code>glibc</code> + <code>arm64</code></li>
+                <li><code>musl</code> + <code>x64</code></li>
+                <li><code>musl</code> + <code>arm64</code></li>
+              </ul>
+            </li>
+            <li><strong>Idempotency &amp; Safety:</strong>
+              <ul>
+                <li>Skips re-downloading and exits cleanly if already installed and active.</li>
+                <li>Preserves current link and displays manual switch command if another version is active.</li>
+                <li>Atomic moves and cleanup traps prevent broken directories on failures.</li>
+              </ul>
+            </li>
+          </ul>
         </div>
+      </section>
 
-        <p style="margin-top: 1.25rem;"><strong>Quick Docker Tests</strong> <span style="color: #8b949e; font-size: 0.9em;">(installs and drops directly into <code>pwsh</code>):</span></p>
+      <section>
+        <h2 class="section-title">Post-Install Usage</h2>
+        <div class="card">
+          <p><strong>Running PowerShell directly:</strong></p>
+          <div class="code-block">
+            <pre><code>~/pwsh/current/pwsh</code></pre>
+            <button class="copy-btn" type="button" aria-label="Copy command">Copy</button>
+          </div>
 
-        <p style="margin-top: 0.5rem; font-size: 0.9em; color: #8b949e;">Alpine:</p>
-        <div class="code-block">
-          <pre><code>docker run --rm -it alpine:3.23 sh -c "apk add --no-cache icu-libs libstdc++ && wget -qO- https://leblocks.github.io/getpw/sh | sh && ~/pwsh/current/pwsh"</code></pre>
-          <button class="copy-btn" type="button" aria-label="Copy command">Copy</button>
-        </div>
+          <p><strong>Adding to PATH</strong> (<code>~/.bashrc</code>, <code>~/.zshrc</code>, or <code>~/.profile</code>):</p>
+          <div class="code-block">
+            <pre><code>export PATH="$HOME/pwsh/current:$PATH"</code></pre>
+            <button class="copy-btn" type="button" aria-label="Copy command">Copy</button>
+          </div>
 
-        <p style="margin-top: 0.5rem; font-size: 0.9em; color: #8b949e;">Debian:</p>
-        <div class="code-block">
-          <pre><code>docker run --rm -it debian:bookworm-slim sh -c "apt-get update -qq && apt-get install -y -qq curl ca-certificates libicu72 && curl -fsSL https://leblocks.github.io/getpw/sh | sh && ~/pwsh/current/pwsh"</code></pre>
-          <button class="copy-btn" type="button" aria-label="Copy command">Copy</button>
-        </div>
-
-        <p style="margin-top: 0.5rem; font-size: 0.9em; color: #8b949e;">Ubuntu:</p>
-        <div class="code-block">
-          <pre><code>docker run --rm -it ubuntu:24.04 sh -c "apt-get update -qq && apt-get install -y -qq curl ca-certificates libicu74 && curl -fsSL https://leblocks.github.io/getpw/sh | sh && ~/pwsh/current/pwsh"</code></pre>
-          <button class="copy-btn" type="button" aria-label="Copy command">Copy</button>
-        </div>
-      </div>
-    </section>
-
-    <section>
-      <h2>Features</h2>
-      <div class="card">
-        <ul>
-          <li><strong>Zero-Sudo Execution:</strong> Installs entirely inside <code>${HOME}/pwsh/&lt;version&gt;</code> without needing root or modifying system-level directories.</li>
-          <li><strong>Active Symlink:</strong> Automatically configures <code>${HOME}/pwsh/current</code> pointing to the active installation.</li>
-          <li><strong>Strict POSIX <code>/bin/sh</code>:</strong> Zero bashisms. Verified with <code>shellcheck -s sh</code> and tested across <code>ash</code> (Alpine), <code>dash</code> (Debian), and <code>bash</code> (Ubuntu).</li>
-          <li><strong>Architecture &amp; Libc Detection:</strong> Automatically selects the correct official release asset for:
-            <ul>
-              <li><code>glibc</code> + <code>x64</code></li>
-              <li><code>glibc</code> + <code>arm64</code></li>
-              <li><code>musl</code> + <code>x64</code></li>
-              <li><code>musl</code> + <code>arm64</code></li>
-            </ul>
-          </li>
-          <li><strong>Idempotency &amp; Safety:</strong>
-            <ul>
-              <li>Skips re-downloading and exits cleanly if already installed and active.</li>
-              <li>Preserves current link and displays manual switch command if another version is active.</li>
-              <li>Atomic moves and cleanup traps prevent broken directories on failures.</li>
-            </ul>
-          </li>
-        </ul>
-      </div>
-    </section>
-
-    <section>
-      <h2>Post-Install Usage</h2>
-      <div class="card">
-        <p><strong>Running PowerShell directly:</strong></p>
-        <div class="code-block">
-          <pre><code>~/pwsh/current/pwsh</code></pre>
-          <button class="copy-btn" type="button" aria-label="Copy command">Copy</button>
-        </div>
-
-        <p><strong>Adding to PATH</strong> (<code>~/.bashrc</code>, <code>~/.zshrc</code>, or <code>~/.profile</code>):</p>
-        <div class="code-block">
-          <pre><code>export PATH="$HOME/pwsh/current:$PATH"</code></pre>
-          <button class="copy-btn" type="button" aria-label="Copy command">Copy</button>
-        </div>
-
-        <p><strong>Set as Default Login Shell</strong> <span style="color: #8b949e; font-size: 0.9em;">(Optional, requires sudo):</span></p>
-        <div class="code-block">
-          <pre><code>sudo sh -c 'grep -qxF "$HOME/pwsh/current/pwsh" /etc/shells || echo "$HOME/pwsh/current/pwsh" >> /etc/shells'
+          <p><strong>Set as Default Login Shell</strong> <span style="color: var(--text-muted); font-size: 0.9em;">(Optional, requires sudo):</span></p>
+          <div class="code-block">
+            <pre><code>sudo sh -c 'grep -qxF "$HOME/pwsh/current/pwsh" /etc/shells || echo "$HOME/pwsh/current/pwsh" >> /etc/shells'
 chsh -s "$HOME/pwsh/current/pwsh"</code></pre>
-          <button class="copy-btn" type="button" aria-label="Copy command">Copy</button>
+            <button class="copy-btn" type="button" aria-label="Copy command">Copy</button>
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <section>
-      <h2>Disclosures</h2>
-      <div class="card">
-        <p><strong>AI Disclosure:</strong> AI assistance was utilized in designing, authoring, and verifying this project.</p>
-      </div>
-    </section>
+      <section>
+        <h2 class="section-title">Disclosures</h2>
+        <div class="card">
+          <p><strong>AI Disclosure:</strong> AI assistance was utilized in designing, authoring, and verifying this project.</p>
+        </div>
+      </section>
+    </main>
 
-    <footer>
-      <p>&copy; leblocks &mdash; Project hosted on <a href="https://github.com/leblocks/getpw">GitHub</a>.</p>
+    <footer class="site-footer">
+      <p>&copy; 2026 Sasha Gurevich (leblocks) &mdash; Project hosted on <a href="https://github.com/leblocks/getpw" target="_blank" rel="noopener">GitHub</a>.</p>
+      <p><a href="https://leblocks.github.io/" target="_blank" rel="noopener">leblocks.github.io</a></p>
     </footer>
   </div>
 
   <script>
+    // Theme toggle handling
+    (function () {
+      const storageKey = 'theme-preference';
+      const toggle = document.getElementById('theme-toggle');
+      
+      const getColorPreference = () => {
+        if (localStorage.getItem(storageKey)) {
+          return localStorage.getItem(storageKey);
+        }
+        return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      };
+
+      const setPreference = (theme) => {
+        document.documentElement.setAttribute('data-theme', theme);
+        localStorage.setItem(storageKey, theme);
+      };
+
+      let currentTheme = getColorPreference();
+      setPreference(currentTheme);
+
+      if (toggle) {
+        toggle.addEventListener('click', () => {
+          currentTheme = currentTheme === 'light' ? 'dark' : 'light';
+          setPreference(currentTheme);
+        });
+      }
+
+      window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', ({matches: isDark}) => {
+        if (!localStorage.getItem(storageKey)) {
+          setPreference(isDark ? 'dark' : 'light');
+        }
+      });
+    })();
+
+    // Copy button handling
     async function copyText(text) {
       if (navigator.clipboard && window.isSecureContext) {
         try {

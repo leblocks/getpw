@@ -4,7 +4,7 @@
 
 > Zero-sudo, strictly POSIX-compliant `/bin/sh` installer for PowerShell (`pwsh`) on Linux.
 
-Published via GitHub Pages at [https://leblocks.github.io/getpw/sh](https://leblocks.github.io/getpw/sh)
+Published at [https://getshell.pw/sh](https://getshell.pw/sh) (also available via GitHub Pages at [https://leblocks.github.io/getpw/sh](https://leblocks.github.io/getpw/sh))
 
 ## Overview
 
@@ -20,35 +20,52 @@ All binaries are downloaded directly from official [PowerShell GitHub Releases](
 
 ### Install latest release
 ```sh
-curl -fsSL https://leblocks.github.io/getpw/sh | sh
+curl -fsSL https://getshell.pw/sh | sh
 ```
 
 ### Install a specific version
 ```sh
-curl -fsSL https://leblocks.github.io/getpw/sh | sh -s -- 7.4.6
+curl -fsSL https://getshell.pw/sh | sh -s -- 7.4.6
 ```
 
 ### Alternative with wget
 ```sh
-wget -qO- https://leblocks.github.io/getpw/sh | sh
+wget -qO- https://getshell.pw/sh | sh
 ```
 
 ### Quick Docker Tests
 Test in ephemeral containers and drop directly into an interactive `pwsh` shell:
 
+> [!NOTE]
+> **Why are `icu-libs` and `libstdc++` needed?**  
+> PowerShell is built on .NET Core. Minimal container images strip native shared libraries to reduce image size:
+> - **`icu-libs` / `libicu`**: Provides Unicode and globalization support. Without it, .NET runtime initialization halts on Linux.
+> - **`libstdc++`**: Required by .NET Core native C++ runtime components (already included by default in Debian/Ubuntu, but missing in Alpine).
+
 **Alpine Linux:**
 ```sh
-docker run --rm -it alpine:3.23 sh -c "apk add --no-cache icu-libs libstdc++ && wget -qO- https://leblocks.github.io/getpw/sh | sh && ~/pwsh/current/pwsh"
+docker run --rm -it alpine:3.23 sh -c `
+  "apk add --no-cache icu-libs libstdc++ && `
+   wget -qO- https://getshell.pw/sh | sh && `
+   ~/pwsh/current/pwsh"
 ```
 
 **Debian:**
 ```sh
-docker run --rm -it debian:bookworm-slim sh -c "apt-get update -qq && apt-get install -y -qq curl ca-certificates libicu72 && curl -fsSL https://leblocks.github.io/getpw/sh | sh && ~/pwsh/current/pwsh"
+docker run --rm -it debian:bookworm-slim sh -c `
+  "apt-get update -qq && `
+   apt-get install -y -qq curl ca-certificates libicu72 && `
+   curl -fsSL https://getshell.pw/sh | sh && `
+   ~/pwsh/current/pwsh"
 ```
 
 **Ubuntu:**
 ```sh
-docker run --rm -it ubuntu:24.04 sh -c "apt-get update -qq && apt-get install -y -qq curl ca-certificates libicu74 && curl -fsSL https://leblocks.github.io/getpw/sh | sh && ~/pwsh/current/pwsh"
+docker run --rm -it ubuntu:24.04 sh -c `
+  "apt-get update -qq && `
+   apt-get install -y -qq curl ca-certificates libicu74 && `
+   curl -fsSL https://getshell.pw/sh | sh && `
+   ~/pwsh/current/pwsh"
 ```
 
 ---
