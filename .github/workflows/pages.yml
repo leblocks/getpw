@@ -32,9 +32,18 @@ jobs:
       - name: Prepare staging directory
         run: |
           mkdir -p _site
+          cp docs/CNAME _site/
           cp docs/index.html _site/
           cp docs/sh _site/
           touch _site/.nojekyll
+          if command -v sha256sum >/dev/null 2>&1; then
+            (cd _site && sha256sum sh > sh.sha256)
+          elif command -v shasum >/dev/null 2>&1; then
+            (cd _site && shasum -a 256 sh > sh.sha256)
+          else
+            echo "Error: neither sha256sum nor shasum is available." >&2
+            exit 1
+          fi
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3

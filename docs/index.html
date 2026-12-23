@@ -362,7 +362,13 @@
         </a>
         <a class="social-pill" href="https://github.com/leblocks/getpw/blob/main/docs/sh" target="_blank" rel="noopener">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
-          View Script Source
+          Script Source
+        </a>
+        <a class="social-pill" href="https://github.com/leblocks/getpw/commits/main/docs/sh" target="_blank" rel="noopener">
+          Commit History
+        </a>
+        <a class="social-pill" href="https://github.com/leblocks/getpw/actions/workflows/ci.yml" target="_blank" rel="noopener">
+          CI Status
         </a>
         <a class="social-pill" href="https://leblocks.github.io/" target="_blank" rel="noopener">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
@@ -394,6 +400,22 @@
             <button class="copy-btn" type="button" aria-label="Copy command">Copy</button>
           </div>
 
+          <p><strong>Verify before running:</strong></p>
+          <div class="code-block">
+            <pre><code>curl -fsSLO https://getshell.pw/sh          # 1. Download
+less sh                                     # 2. Inspect
+curl -fsSLO https://getshell.pw/sh.sha256 &amp;&amp; sha256sum -c sh.sha256  # 3. Verify
+sh ./sh                                     # 4. Run</code></pre>
+            <button class="copy-btn" type="button" aria-label="Copy command">Copy</button>
+          </div>
+
+          <div class="note-box" style="margin: 0.75rem 0 1.25rem 0;">
+            Pass <code>--verify-checksum</code> (or set <code>GETPW_VERIFY_CHECKSUM=1</code>) to verify the downloaded PowerShell archive against official <code>hashes.sha256</code>.
+            Inspect <a href="https://github.com/leblocks/getpw/blob/main/docs/sh" target="_blank" rel="noopener">source (<code>docs/sh</code>)</a>,
+            <a href="https://github.com/leblocks/getpw/commits/main/docs/sh" target="_blank" rel="noopener">commit history</a>, and
+            <a href="https://github.com/leblocks/getpw/actions/workflows/ci.yml" target="_blank" rel="noopener">CI status</a>.
+          </div>
+
           <p><strong>Install a specific version:</strong></p>
           <div class="code-block">
             <pre><code>curl -fsSL https://getshell.pw/sh | sh -s -- 7.4.6</code></pre>
@@ -406,11 +428,7 @@
             <button class="copy-btn" type="button" aria-label="Copy command">Copy</button>
           </div>
 
-          <div class="note-box" style="margin: 1.25rem 0 1rem 0;">
-            <strong>Always verify scripts before running:</strong> Inspect the full <a href="https://github.com/leblocks/getpw/blob/main/docs/sh" target="_blank" rel="noopener">POSIX shell script source on GitHub</a> before piping it to your shell.
-          </div>
-
-          <p style="margin-top: 1.5rem;"><strong>Quick Docker Tests</strong> <span style="color: var(--text-muted); font-size: 0.9em;">(installs and drops directly into <code>pwsh</code>):</span></p>
+          <p style="margin-top: 1.5rem;"><strong>Quick Docker Tests</strong> <span style="color: var(--text-muted); font-size: 0.9em;">(throwaway sandbox &mdash; installs and drops directly into <code>pwsh</code> without touching your host):</span></p>
 
           <div class="note-box" style="margin-top: 0.5rem;">
             <strong>Why are extra packages needed in Docker?</strong><br>
@@ -453,6 +471,7 @@
                 <li><code>musl</code> + <code>arm64</code></li>
               </ul>
             </li>
+            <li><strong>Optional Checksum Verification:</strong> Supports <code>--verify-checksum</code> / <code>GETPW_VERIFY_CHECKSUM=1</code> to verify downloaded PowerShell archives against official <code>hashes.sha256</code> using <code>sha256sum</code>, <code>shasum -a 256</code>, or <code>openssl dgst -sha256</code>.</li>
             <li><strong>Idempotency &amp; Safety:</strong>
               <ul>
                 <li>Skips re-downloading and exits cleanly if already installed and active.</li>
@@ -491,7 +510,8 @@ chsh -s "$HOME/pwsh/current/pwsh"</code></pre>
       <section>
         <h2 class="section-title">Disclosures</h2>
         <div class="card">
-          <p><strong>AI Disclosure:</strong> AI assistance was utilized in designing, authoring, and verifying this project.</p>
+          <p><strong>Affiliation:</strong> Independent community project; not affiliated with, endorsed by, or sponsored by Microsoft or the PowerShell team.</p>
+          <p style="margin-top: 0.5rem;"><strong>AI Disclosure:</strong> AI assistance was utilized in designing, authoring, and verifying this project.</p>
         </div>
       </section>
     </main>

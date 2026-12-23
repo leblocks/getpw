@@ -23,6 +23,18 @@ All binaries are downloaded directly from official [PowerShell GitHub Releases](
 curl -fsSL https://getshell.pw/sh | sh
 ```
 
+### Verify before running
+```sh
+curl -fsSLO https://getshell.pw/sh          # 1. Download
+less sh                                     # 2. Inspect
+curl -fsSLO https://getshell.pw/sh.sha256 && sha256sum -c sh.sha256  # 3. Verify
+sh ./sh                                     # 4. Run
+```
+
+Pass `--verify-checksum` (or set `GETPW_VERIFY_CHECKSUM=1`) to also verify the downloaded PowerShell archive against the official `hashes.sha256` from `PowerShell/PowerShell` releases.
+
+Audit links: [Script source (`docs/sh`)](https://github.com/leblocks/getpw/blob/main/docs/sh) · [Commit history](https://github.com/leblocks/getpw/commits/main/docs/sh) · [CI status](https://github.com/leblocks/getpw/actions/workflows/ci.yml)
+
 ### Install a specific version
 ```sh
 curl -fsSL https://getshell.pw/sh | sh -s -- 7.4.6
@@ -33,11 +45,8 @@ curl -fsSL https://getshell.pw/sh | sh -s -- 7.4.6
 wget -qO- https://getshell.pw/sh | sh
 ```
 
-> [!TIP]
-> **Always verify before executing:** Review the installation logic first by inspecting the [POSIX shell script source on GitHub](https://github.com/leblocks/getpw/blob/main/docs/sh).
-
 ### Quick Docker Tests
-Test in ephemeral containers and drop directly into an interactive `pwsh` shell:
+Try it in a throwaway container without touching your host (installs and drops directly into `pwsh`):
 
 > [!NOTE]
 > **Why are `icu-libs` and `libstdc++` needed?**  
@@ -72,6 +81,7 @@ docker run --rm -it ubuntu:24.04 sh -c "apt-get update -qq && apt-get install -y
   - `glibc` + `arm64`
   - `musl` + `x64`
   - `musl` + `arm64`
+- **Optional Checksum Verification:** Supports `--verify-checksum` / `GETPW_VERIFY_CHECKSUM=1` to verify downloaded PowerShell archives against official `hashes.sha256` using `sha256sum`, `shasum -a 256`, or `openssl dgst -sha256`.
 - **Idempotency & Safety:**
   - If `<version>` is already installed and active at `~/pwsh/current`, skips re-downloading and exits cleanly.
   - If `<version>` is installed while `~/pwsh/current` points to another version, preserves the current link and displays the manual command to switch.
@@ -124,4 +134,5 @@ just check
 
 ## Disclosures
 
+- **Affiliation:** Independent community project; not affiliated with, endorsed by, or sponsored by Microsoft or the PowerShell team.
 - **AI Disclosure:** AI assistance was utilized in designing, authoring, and verifying this project.
